@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071019">
+<meta name="description" content="ChemSphere — Class 10 Chemistry revision hub with 120+ reactions, four NCERT chapters, smart tutor, periodic table, quizzes, definitions and exam memory tools.">
+<meta name="keywords" content="class 10 chemistry reactions, chemistry important reactions class 10, NCERT chemistry class 10, chemical reactions equations, acids bases salts, metals non-metals, carbon compounds">
+<link rel="canonical" href="https://ansh-python610.github.io/ChemSphere/">
+<meta property="og:title" content="ChemSphere — Class 10 Chemistry, Reimagined">
+<meta property="og:description" content="120+ Class 10 Chemistry reactions, chapter-wise revision, smart tutor, quizzes and exam tools.">
+<meta property="og:type" content="website">
+<title>ChemSphere — Class 10 Chemistry, Reimagined</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">⚗</span><span>Chem<span>Sphere</span></span></a>
+  <nav class="desktop-nav"><a href="#chapters">Chapters</a><a href="#reactions">Reactions</a><a href="#tutor">Tutor</a><a href="#practice">Practice</a></nav>
+  <div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☾</button><button class="menu-btn" id="menuBtn">☰</button></div>
+</header>
+<div class="mobile-nav" id="mobileNav"><a href="#chapters">Chapters</a><a href="#reactions">Reactions</a><a href="#tutor">Tutor</a><a href="#practice">Practice</a></div>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="live-dot"></span> CBSE • CLASS 10 • CHEMISTRY</div>
+      <h1>Stop memorising.<br><em>Start seeing</em> chemistry.</h1>
+      <p class="hero-lead">A focused revision universe for Class 10 — chapter-wise concepts, <strong>120+ reactions</strong>, observations, conditions, definitions, quizzes and a smart chemistry tutor.</p>
+      <div class="hero-search"><span>⌕</span><input id="globalSearch" placeholder="Search reactions, topics, equations…" autocomplete="off"><button id="globalSearchBtn">Search</button></div>
+      <div class="hero-links"><a class="btn primary" href="#reactions">Explore reactions <span>↗</span></a><a class="btn ghost" href="#chapters">View chapters</a></div>
+      <div class="trust-row"><span>✓ NCERT-aligned topics</span><span>✓ Mobile + desktop</span><span>✓ No account needed</span></div>
+    </div>
+    <div class="hero-orbit" aria-hidden="true">
+      <div class="orbit-ring ring-a"></div><div class="orbit-ring ring-b"></div>
+      <div class="molecule"><span class="node n1">Na</span><span class="node n2">Cl</span><span class="node n3">H₂</span><i class="bond b1"></i><i class="bond b2"></i><i class="bond b3"></i><div class="core">⚛</div></div>
+      <div class="floating-card fc1"><small>REACTION BANK</small><b>120+</b><span>equations</span></div>
+      <div class="floating-card fc2"><small>CHAPTERS</small><b>04</b><span>core chemistry</span></div>
+      <div class="floating-card fc3"><small>QUIZ MODE</small><b>∞</b><span>practice</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-wrap"><div class="stats"><div><b id="reactionCount">120+</b><span>reactions</span></div><div><b>4</b><span>chemistry chapters</span></div><div><b>118</b><span>elements</span></div><div><b>∞</b><span>revision sessions</span></div></div></section>
+
+<section class="section" id="chapters">
+  <div class="section-head"><div><span class="eyebrow">THE CORE MAP</span><h2>Four chapters. One system.</h2></div><p>Everything here is organised around the four chemistry chapters used in the Class 10 NCERT chemistry core.</p></div>
+  <div class="chapter-grid">
+    <button class="chapter-card c1" data-chapter="Chemical Reactions and Equations"><span class="chapter-no">01</span><span class="chapter-icon">⚡</span><h3>Chemical Reactions<br>&amp; Equations</h3><p>Types, balancing, oxidation, reduction and observations.</p><span class="chapter-link">Open chapter →</span></button>
+    <button class="chapter-card c2" data-chapter="Acids, Bases and Salts"><span class="chapter-no">02</span><span class="chapter-icon">◈</span><h3>Acids, Bases<br>&amp; Salts</h3><p>Indicators, pH, neutralisation and important salts.</p><span class="chapter-link">Open chapter →</span></button>
+    <button class="chapter-card c3" data-chapter="Metals and Non-metals"><span class="chapter-no">03</span><span class="chapter-icon">◇</span><h3>Metals<br>&amp; Non-metals</h3><p>Reactivity, ionic compounds, extraction and corrosion.</p><span class="chapter-link">Open chapter →</span></button>
+    <button class="chapter-card c4" data-chapter="Carbon and its Compounds"><span class="chapter-no">04</span><span class="chapter-icon">⌬</span><h3>Carbon<br>&amp; its Compounds</h3><p>Hydrocarbons, functional groups, ethanol, acids, soaps.</p><span class="chapter-link">Open chapter →</span></button>
+  </div>
+</section>
+
+<section class="section reaction-section" id="reactions">
+  <div class="section-head"><div><span class="eyebrow">THE REACTION ATLAS</span><h2>120+ equations, actually searchable.</h2></div><div class="count-pill"><span id="shownCount">0</span> shown</div></div>
+  <div class="reaction-tools">
+    <div class="search-box"><span>⌕</span><input id="reactionSearch" placeholder="Search name, equation, observation or condition…"></div>
+    <div class="filter-row" id="chapterFilters"></div>
+    <select id="typeFilter" class="select"><option value="All">All reaction types</option></select>
+  </div>
+  <div class="reaction-grid" id="reactionGrid"></div>
+  <div class="empty" id="emptyReactions" hidden><div>∅</div><h3>No reaction found</h3><p>Try a simpler keyword like <b>zinc</b>, <b>acid</b>, <b>ethanol</b> or <b>copper</b>.</p></div>
+</section>
+
+<section class="section split-section" id="tutor">
+ <div class="tutor-shell">
+  <div class="tutor-intro"><span class="eyebrow">CHEMSPHERE TUTOR</span><h2>A smarter way to ask “why?”</h2><p>This is an on-device study tutor: it searches the built-in Class 10 knowledge base and explains concepts without requiring an API key or sending your question anywhere.</p><div class="prompt-grid"><button data-q="Explain oxidation and reduction in simple words">Explain redox</button><button data-q="Explain Zn + 2HCl → ZnCl2 + H2">Explain a reaction</button><button data-q="Give me important Class 10 chemistry colours">Important colours</button><button data-q="Give me a Class 10 chemistry quiz">Make a quiz</button></div></div>
+  <div class="chat-panel"><div class="chat-top"><div><b>✦ ChemSphere Tutor</b><span>Offline study mode</span></div><button id="clearChat">Clear</button></div><div class="chat" id="chat"><div class="bubble bot"><b>Hi! I’m ChemSphere Tutor.</b><br>Ask me about reactions, definitions, acids &amp; bases, metals, carbon compounds, colours, gas tests or exam tips.</div></div><div class="askbar"><input id="tutorInput" placeholder="Ask a chemistry question…"><button id="tutorSend">Send ↗</button></div></div>
+ </div>
+</section>
+
+<section class="section tools-section" id="tools">
+ <div class="section-head"><div><span class="eyebrow">REVISION TOOLS</span><h2>Your exam desk.</h2></div><p>Small tools designed for fast revision sessions.</p></div>
+ <div class="tool-grid">
+  <article class="tool-card"><div class="tool-icon">🎨</div><h3>Colour Bank</h3><p>CuSO₄ blue • FeSO₄ pale green • CuO black • Cu reddish-brown • PbI₂ yellow • AgCl white → grey.</p></article>
+  <article class="tool-card"><div class="tool-icon">💨</div><h3>Gas Tests</h3><p>H₂ — pop sound • O₂ — relights a glowing splint • CO₂ — limewater turns milky.</p></article>
+  <article class="tool-card"><div class="tool-icon">🧠</div><h3>Redox Shortcut</h3><p>OIL RIG: Oxidation Is Loss of electrons; Reduction Is Gain. Also remember oxygen/hydrogen changes.</p></article>
+  <article class="tool-card"><div class="tool-icon">🧪</div><h3>pH Compass</h3><p>Acidic solutions are below 7, neutral is 7, basic solutions are above 7. Lower pH means more acidic.</p></article>
+ </div>
+</section>
+
+<section class="section periodic-section" id="periodic">
+ <div class="section-head"><div><span class="eyebrow">PERIODIC EXPLORER</span><h2>118 elements at a glance.</h2></div><input id="elementSearch" class="mini-search" placeholder="Search element or symbol…"></div>
+ <div class="periodic" id="periodicGrid"></div><div class="element-info" id="elementInfo"><span>SELECT AN ELEMENT</span><b>Tap any tile to inspect it.</b></div>
+</section>
+
+<section class="section" id="practice">
+ <div class="section-head"><div><span class="eyebrow">PRACTICE ARENA</span><h2>Learn it. Test it. Repeat.</h2></div><div class="score-badge" id="scoreBadge">Score 0</div></div>
+ <div class="practice-grid">
+  <article class="flashcard-panel"><div class="panel-top"><span>FLASHCARDS</span><b id="flashIndex">1 / 12</b></div><button class="flashcard" id="flashcard">What is oxidation?</button><div class="panel-actions"><button id="prevFlash">← Previous</button><button id="nextFlash">Next →</button></div></article>
+  <article class="quiz-panel"><div class="panel-top"><span>MCQ CHALLENGE</span><b id="quizIndex">1 / 10</b></div><h3 id="quizQuestion"></h3><div id="quizAnswers" class="answers"></div><div class="quiz-result" id="quizResult"></div><button class="next-question" id="nextQuestion">Next question →</button></article>
+ </div>
+</section>
+
+<section class="section definitions-section" id="definitions">
+ <div class="section-head"><div><span class="eyebrow">QUICK DEFINITIONS</span><h2>Exam-ready language.</h2></div></div>
+ <div class="definition-grid" id="definitionGrid"></div>
+</section>
+
+
+<section id="periodic-pro" class="periodic-pro">
+  <div class="section-kicker">ELEMENT LAB</div>
+  <div class="pt-head">
+    <div>
+      <h2>Periodic Table <span>⚛️</span></h2>
+      <p>Explore all 118 elements with colourful families, atomic numbers, symbols, names and quick chemistry facts.</p>
+    </div>
+    <div class="pt-badge"><span>118</span><small>elements</small></div>
+  </div>
+  <div class="pt-legend" id="ptLegend"></div>
+  <div class="pt-search-row">
+    <input id="ptSearch" placeholder="Search element, symbol, atomic number or family…">
+    <select id="ptFamily">
+      <option value="All">All families</option>
+      <option>Alkali Metal</option><option>Alkaline Earth</option><option>Transition Metal</option>
+      <option>Post-transition Metal</option><option>Metalloid</option><option>Nonmetal</option>
+      <option>Halogen</option><option>Noble Gas</option><option>Lanthanide</option><option>Actinide</option>
+    </select>
+  </div>
+  <div id="periodicProGrid" class="pt-grid"></div>
+  <div id="elementModal" class="element-modal" aria-hidden="true">
+    <div class="element-modal-card">
+      <button id="closeElement" class="element-close">×</button>
+      <div id="elementModalContent"></div>
+    </div>
+  </div>
+</section>
+<section id="reaction-encyclopedia" class="rx-encyclopedia">
+  <div class="section-kicker">REACTION ENCYCLOPEDIA</div>
+  <div class="rx-head">
+    <div>
+      <h2>Reaction Explorer <span>⚗️</span></h2>
+      <p>Class 10 reactions with equation, type, conditions, observations, colour changes, gases, reasoning and exam tips.</p>
+    </div>
+    <div class="rx-count"><strong id="rxCount">0</strong><small>reactions</small></div>
+  </div>
+
+  <div class="rx-toolbar">
+    <input id="rxSearch" placeholder="Search reaction, equation, product or concept…">
+    <select id="rxChapter">
+      <option value="All">All chapters</option>
+      <option>Chemical Reactions</option>
+      <option>Acids, Bases & Salts</option>
+      <option>Metals & Non-metals</option>
+      <option>Carbon & Its Compounds</option>
+    </select>
+    <select id="rxType">
+      <option value="All">All reaction types</option>
+      <option>Combination</option><option>Decomposition</option><option>Displacement</option>
+      <option>Double Displacement</option><option>Neutralisation</option><option>Oxidation</option>
+      <option>Reduction</option><option>Redox</option><option>Combustion</option>
+      <option>Addition</option><option>Substitution</option><option>Esterification</option>
+    </select>
+    <select id="rxImportance">
+      <option value="All">All importance</option>
+      <option value="Must Learn">⭐ Must learn</option>
+      <option value="Important">🔥 Important</option>
+    </select>
+  </div>
+
+  <div id="rxExplorerGrid" class="rx-explorer-grid"></div>
+</section>
+</main>
+<footer><div><a class="brand" href="#home"><span class="brand-mark">⚗</span><span>Chem<span>Sphere</span></span></a><p>Independent Class 10 Chemistry revision project.</p></div><div class="footer-links"><a href="#reactions">Reactions</a><a href="#chapters">Chapters</a><a href="#tutor">Tutor</a><a href="#practice">Practice</a></div><div class="footer-note">Use NCERT/CBSE as the final authority for syllabus-specific details.</div></footer>
+<div class="toast" id="toast">Copied</div>
+<script src="script.js"></script>
+</body></html>

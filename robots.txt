@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ansh-python610.github.io/ChemSphere/sitemap.xml
